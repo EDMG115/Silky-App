@@ -361,13 +361,12 @@ gen.forBlock['math_random_int'] = (b) => {
   return [`robot.random(${from}, ${to})`, Order.FUNCTION_CALL]
 }
 
-type ProcBlock = Blockly.Block & { getVars(): string[] }
 type WithDefinitions = { definitions_: Record<string, string> }
 
 // Las funciones del alumno son async para poder esperar al robot dentro de ellas.
 const defineProcedure = (block: Blockly.Block) => {
   const name = gen.getProcedureName(block.getFieldValue('NAME'))
-  const args = (block as ProcBlock).getVars().map((v) => gen.getVariableName(v))
+  const args = block.getVarModels().map((v) => gen.getVariableName(v.getId()))
   const body = gen.statementToCode(block, 'STACK')
   let ret = ''
   if (block.getInput('RETURN')) {
@@ -382,8 +381,8 @@ gen.forBlock['procedures_defnoreturn'] = defineProcedure
 gen.forBlock['procedures_defreturn'] = defineProcedure
 
 const callArgs = (block: Blockly.Block) =>
-  (block as ProcBlock)
-    .getVars()
+  block
+    .getVarModels()
     .map((_, i) => gen.valueToCode(block, 'ARG' + i, Order.NONE) || 'null')
     .join(', ')
 

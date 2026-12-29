@@ -131,12 +131,17 @@ async function importJson(ev: Event) {
   const file = input.files?.[0]
   input.value = ''
   const ws = workspace.value
-  if (!file || !ws) return
+  if (!file || !ws || run.running) return
+  // load() vacía el espacio antes de leer: si falla, se restaura lo que había.
+  const backup = Blockly.serialization.workspaces.save(ws)
   try {
-    Blockly.serialization.workspaces.load(JSON.parse(await file.text()), ws)
+    const data = JSON.parse(await file.text())
+    if (!Array.isArray(data?.blocks?.blocks)) throw new Error('sin bloques')
+    Blockly.serialization.workspaces.load(data, ws)
     save()
     notice.value = ''
   } catch {
+    Blockly.serialization.workspaces.load(backup, ws)
     notice.value = 'Ese archivo no es un programa de Silky válido.'
   }
 }

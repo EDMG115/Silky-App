@@ -1,81 +1,96 @@
 # Silky
 
-App web para aprender a programar con bloques controlando **Silky**, un robot educativo basado en ESP32 (firmware Sesame).
+Web app for learning to code with blocks by controlling **Silky**, an educational four-legged robot based on the ESP32 (Sesame firmware).
 
-Está hecha con **Vue 3**, **TypeScript**, **Vite** y **Blockly**.
+Built with Vue 3, TypeScript, Vite and Blockly.
 
-## Características
+![Block editor](doc/img/editor.png)
 
-- **Editor de bloques:** movimientos, poses, caras, ciclos, condicionales, variables y funciones. Permite guardar, importar y exportar programas.
-- **Modo simulación:** los programas se pueden ejecutar sin el robot conectado.
-- **Caras del robot:** catálogo de las animaciones de la pantalla OLED.
-- **Retos y puntuación:** seguimiento del avance del curso.
-- **Conexión:** estado del enlace, latencia y registro de comandos por WiFi.
+## Features
 
-## Requisitos
+- **Block editor:** movements, poses, faces, loops, conditionals, variables and functions. Programs can be saved, imported and exported.
+- **Simulation mode:** programs run without the robot connected.
+- **Step-by-step execution:** runs one block at a time and highlights the current one.
+- **Robot faces:** catalog of the animations on the OLED screen.
+- **Connection:** link status, latency and command log over WiFi.
+- **Challenges and score:** screens for the course challenges. They show sample data for now.
 
-- Node.js `^22.18.0` o `>=24.12.0`, con npm
+The app and the detailed documentation are in Spanish.
+
+## Requirements
+
+- Node.js 22.22.2 or later in the 22 series, 24.15 or later in the 24 series, or 26 and up, with npm
 - Git
 
-Solo para usar el robot físico:
+Only for the physical robot:
 
-- Arduino IDE con el soporte de placas ESP32
-- Bibliotecas `ESP32Servo`, `Adafruit GFX` y `Adafruit SSD1306`
-- Robot con ESP32, servomotores y pantalla OLED SSD1306 de 128×64
+- Arduino IDE with ESP32 board support
+- `ESP32Servo`, `Adafruit GFX` and `Adafruit SSD1306` libraries
+- Robot with an ESP32, eight servos and a 128×64 SSD1306 OLED screen
 
-## Instalación de la app
+## App installation
 
 ```bash
-git clone https://github.com/EDMG115/Silky_App.git
-cd Silky_App/Silky
+git clone https://github.com/EDMG115/Silky-App.git
+cd Silky-App/Silky
 npm install
 npm run dev
 ```
 
-Abre `http://localhost:5173`.
+Open <http://localhost:5173>.
 
-## Instalación del firmware
+## Firmware installation
 
-1. Abre `code/sesame-firmware-main/sesame-firmware-main.ino` en Arduino IDE.
-2. Instala las bibliotecas indicadas en los requisitos.
-3. Revisa que los pines I2C correspondan a tu placa (por defecto, SDA 21 y SCL 22).
-4. Selecciona la placa y el puerto, y sube el programa.
+1. Open `code/sesame-firmware-main/sesame-firmware-main.ino` in Arduino IDE.
+2. Install the libraries listed in the requirements.
+3. Check that the I2C and servo pins match your board. The defaults are for the Distro Board V1 (SDA 21, SCL 22).
+4. Select the board and port, then upload.
 
-## Conexión con el robot
+## Connecting to the robot
 
-1. Enciende el robot. Creará la red WiFi `Silky-Controller` (clave `carrier04`).
-2. Conecta la computadora a esa red.
-3. Ejecuta `npm run dev`. La app intenta conectarse a `192.168.4.1`; si no lo logra, entra a **Conexión** y pulsa **Conectar**.
+1. Turn on the robot. It creates the WiFi network `Silky-Controller` (password `carrier04`).
+2. Connect the computer to that network.
+3. Run `npm run dev`. The app tries to connect to `192.168.4.1`. If it cannot, go to **Conexión** and click **Conectar**.
 
-El firmware no envía cabeceras CORS. En desarrollo, el proxy de Vite (`/robot`) resuelve esto. Sin el proxy, la app funciona en *modo a ciegas*: envía los comandos, pero no puede leer el estado del robot.
+The firmware does not send CORS headers. In development, the Vite proxy (`/robot`) works around this. Without the proxy, the app runs in *blind mode*: it sends commands but cannot read the robot's status.
 
-Sirve la app por **http**: una página https no puede comunicarse con el robot.
+Serve the app over **http**: an https page cannot talk to the robot.
 
-| Ruta del robot | Uso |
+| Robot route | Use |
 |---|---|
-| `GET /api/status` | Estado actual |
-| `POST /api/command` | Enviar un movimiento o una cara |
+| `GET /api/status` | Current status |
+| `POST /api/command` | Send a movement or a face |
 
 ## Scripts
 
-| Comando | Acción |
-|---|---|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Revisión de tipos y compilación |
-| `npm run preview` | Vista previa de la compilación |
-| `node scripts/extract-faces.mjs` | Regenera las caras a partir de `face-bitmaps.h` |
+Run them from `Silky/`:
 
-## Estructura
+| Command | Action |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Type check and production build |
+| `npm run preview` | Preview of the build |
+| `node scripts/extract-faces.mjs` | Regenerates the faces from `face-bitmaps.h` |
+
+## Structure
 
 ```text
-Silky_App/
-├── Silky/                  # App web
-│   ├── src/views/          # Pantallas
-│   ├── src/components/     # Componentes
-│   └── src/lib/            # Robot, caras y bloques de Blockly
-└── code/                   # Firmware del robot
+Silky-App/
+├── Silky/                  # Web app
+│   ├── src/views/          # Screens
+│   ├── src/components/     # Components
+│   ├── src/lib/            # Robot, faces and Blockly blocks
+│   └── scripts/            # Face extraction
+├── code/                   # Robot firmware
+└── doc/                    # Documentation and screenshots
 ```
 
-## Autor
+## Documentation
 
-**Edwin David Morales Guevara** ([EDMG115](https://github.com/EDMG115))
+- [Using the app](doc/uso.md): screens, blocks and common problems
+- [Robot](doc/robot.md): pins, connection, API and faces
+- [Development](doc/desarrollo.md): how the code works, checks and pending work
+
+## Author
+
+Edwin David Morales Guevara ([EDMG115](https://github.com/EDMG115))

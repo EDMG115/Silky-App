@@ -165,9 +165,10 @@ export function createRunner(hooks: RunnerHooks) {
         showFirmwareFace('idle')
         return
       }
-      await sendCommand(dir)
       moving = true
       try {
+        // Dentro del try: si la orden se agota, el robot pudo recibirla igual.
+        await sendCommand(dir)
         await sleep(s * 1000)
       } finally {
         moving = false

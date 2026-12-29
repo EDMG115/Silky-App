@@ -38,6 +38,7 @@ const stats = computed(() => {
 async function doConnect() {
   setHost(hostInput.value, Number(portInput.value))
   hostInput.value = robot.host
+  portInput.value = String(robot.port)
   await connect()
 }
 
@@ -129,7 +130,7 @@ onBeforeUnmount(() => window.clearInterval(clock))
           <span class="led" :class="online ? 'is-ok' : ''" />{{ online ? 'Conectado' : 'Desconectado' }}
         </span>
       </div>
-      <form class="field-row" @submit.prevent="doConnect">
+      <form id="link-form" class="field-row" @submit.prevent="doConnect">
         <div class="px-field">
           <label for="ip">Dirección IP</label>
           <input id="ip" v-model="hostInput" class="px-input" autocomplete="off" spellcheck="false" />
@@ -146,7 +147,7 @@ onBeforeUnmount(() => window.clearInterval(clock))
         <dd>/api/status — comando y cara actuales (también mide la latencia)</dd>
       </dl>
       <div class="px-btn-row">
-        <button class="px-btn" type="button" :disabled="robot.state === 'connecting'" @click="doConnect">
+        <button class="px-btn" type="submit" form="link-form" :disabled="robot.state === 'connecting'">
           <PixelIcon name="sync" />{{ online ? 'Reconectar' : 'Conectar' }}
         </button>
         <button class="px-btn is-ghost" type="button" :disabled="!online" @click="showStatus">

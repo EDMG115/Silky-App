@@ -45,6 +45,7 @@ const router = createRouter({
       component: ConexionView,
       meta: { title: 'Conexión con el robot', eyebrow: 'Módulo · Conexión' },
     },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior() {
     return { top: 0 }

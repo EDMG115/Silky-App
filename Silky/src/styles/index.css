@@ -1,4 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&family=Silkscreen&family=VT323&display=swap");
+/* Fuentes incluidas en la app: la red WiFi del robot no tiene internet. */
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/500.css";
+@import "@fontsource/pixelify-sans/600.css";
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/vt323/400.css";
 @import "./silky-theme.css";
 @import "./components.css";
 @import "./layout.css";
