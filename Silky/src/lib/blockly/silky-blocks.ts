@@ -43,8 +43,10 @@ const COLORS = {
   procedure: '#8f52c8',
 }
 
-export const silkyTheme = Blockly.Theme.defineTheme('silky', {
-  name: 'silky',
+// Blockly pone la clase «<nombre>-theme» en el editor y en sus menús. El nombre no
+// puede ser «silky»: chocaría con .silky-theme, que da estilo a la página entera.
+export const silkyTheme = Blockly.Theme.defineTheme('silky-blocks', {
+  name: 'silky-blocks',
   base: Blockly.Themes.Classic,
   blockStyles: {
     evento_blocks: style(COLORS.evento),

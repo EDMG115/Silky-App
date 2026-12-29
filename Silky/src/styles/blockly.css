@@ -1,0 +1,38 @@
+/* Menús de Blockly: listas de los bloques y menú del clic derecho.
+   Blockly los crea fuera de los componentes, por eso no van en EditorView. */
+
+html .blocklyDropDownDiv,
+html .blocklyWidgetDiv .blocklyMenu {
+  outline: none;
+  background-color: var(--ink-3);
+  border: 1px solid var(--mute);
+  color: var(--paper);
+}
+
+html .blocklyDropDownDiv .blocklyMenu,
+html .blocklyWidgetDiv .blocklyMenu {
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mute) transparent;
+  outline: none; /* la opción activa ya se marca con color */
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+}
+
+html .blocklyMenu .blocklyMenuItem {
+  color: var(--paper);
+}
+
+/* Espacio para que la barra de desplazamiento no tape el texto. */
+html .blocklyDropDownDiv .blocklyMenuItem {
+  padding-right: 24px;
+}
+
+html .blocklyMenu .blocklyMenuItemHighlight {
+  background-color: var(--silk);
+}
+
+html .blocklyMenu .blocklyMenuItemDisabled {
+  color: var(--mute);
+}
